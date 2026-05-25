@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "Emacs Protocol",
+  "version": "1.2",
+  "description": "Send browser content to a running Emacs instance via HTTP.",
+
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "notifications",
+    "scripting",
+    "storage"
+  ],
+
+  "host_permissions": [
+    "http://localhost:9129/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["content-chatgpt.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Send to Emacs",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+
+  "commands": {
+    "org-capture": {
+      "description": "Org-capture from current page/selection"
+    },
+    "org-roam-capture": {
+      "description": "Org-roam-capture from current page/selection"
+    },
+    "eww": {
+      "description": "Open current page in eww"
+    },
+    "save-page": {
+      "description": "Save current page to Emacs"
+    },
+    "save-chatgpt": {
+      "description": "Save current ChatGPT conversation"
+    },
+    "youtube": {
+      "description": "Capture YouTube video for later"
+    },
+    "youtube-transcript": {
+      "description": "Save YouTube transcript"
+    }
+  }
+}

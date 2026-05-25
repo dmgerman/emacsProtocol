@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      width: 240px;
+      padding: 12px;
+      margin: 0;
+    }
+    h1 { font-size: 13px; margin: 0 0 8px; }
+    h2 { font-size: 11px; color: #888; margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+    button {
+      display: block;
+      width: 100%;
+      margin-bottom: 5px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #f5f5f5;
+      text-align: left;
+    }
+    button:hover { background: #e8e8e8; }
+    #status { font-size: 11px; color: #555; margin-top: 8px; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Send to Emacs</h1>
+
+  <h2>Capture</h2>
+  <button id="btn-org-capture-selection">Org-capture from selection</button>
+  <button id="btn-org-roam-capture-selection">Org-roam-capture from selection</button>
+
+  <h2>Page</h2>
+  <button id="btn-eww">Open in eww</button>
+  <button id="btn-save-page">Save page</button>
+
+  <h2>ChatGPT</h2>
+  <button id="btn-save-chatgpt">Save ChatGPT conversation</button>
+
+  <h2>YouTube</h2>
+  <button id="btn-youtube">Add video for later</button>
+  <button id="btn-youtube-transcript">Save transcript</button>
+
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
