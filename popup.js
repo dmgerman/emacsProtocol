@@ -90,7 +90,12 @@ document.getElementById("btn-save-chatgpt").addEventListener("click", () => {
     }
     chrome.tabs.sendMessage(tab.id, { type: "extract-conversation" }, (reply) => {
       if (chrome.runtime.lastError || !reply) {
-        setStatus("Could not extract conversation.");
+        const msg = chrome.runtime.lastError?.message ?? "";
+        if (msg.includes("Receiving end does not exist") || msg.includes("Could not establish connection")) {
+          setStatus("Could not extract conversation: the script injected into the page is not running. Please reload the ChatGPT tab and try again.");
+        } else {
+          setStatus(`Could not extract conversation: ${msg || "no response from content script"}`);
+        }
         return;
       }
       chrome.runtime.sendMessage(
