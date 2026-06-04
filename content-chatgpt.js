@@ -13,6 +13,14 @@
 // message's sections back together in data-start order. Messages with no
 // sectioned children (typical user turns, short replies) fall back to a
 // whole-message snapshot.
+//
+// See ai/chatgpt.md for the full background on why this is the shape it is.
+
+// Flip to true to get `[chatgpt-extract]` traces in the page console.
+const DEBUG = false;
+const log = DEBUG
+  ? (...args) => console.log("[chatgpt-extract]", ...args)
+  : () => {};
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -148,8 +156,6 @@ async function scrollToLoadAll() {
 
   const container = findScrollableAncestor(firstMsg);
   const turns = new Map();
-
-  const log = (...args) => console.log("[chatgpt-extract]", ...args);
 
   log("invoked. initial scrollTop:", container.scrollTop, "scrollHeight:", container.scrollHeight,
       "clientHeight:", container.clientHeight, "container:", container);
